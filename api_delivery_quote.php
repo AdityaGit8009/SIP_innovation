@@ -6,7 +6,8 @@ require_once 'ecom_pricing.php';
 require_once __DIR__ . '/secure_helpers.php';
 $user_id = ecom_user_id();
 if ($user_id <= 0) { http_response_code(401); exit(json_encode(['status'=>'error','message'=>'Login required'])); }
-$pincode = preg_replace('/\D/', '', $_GET['pincode'] ?? $_POST['pincode'] ?? '');
+$pincodeInput = $_GET['pincode'] ?? $_POST['pincode'] ?? '';
+$pincode = is_string($pincodeInput) ? preg_replace('/\D/', '', $pincodeInput) : '';
 $rows = [];
 $cart = mysqli_query($conn, "SELECT c.qty,c.item_type,IF(c.item_type='project',pr.price,p.price) AS price,
     IF(c.item_type='project',pr.tax_percentage,p.tax_percentage) AS tax_percentage,
@@ -26,7 +27,7 @@ if (strlen($pincode) === 6) {
         if (!empty($decoded[0]['Status']) && $decoded[0]['Status'] === 'Success') {
             $quote['city'] = $decoded[0]['PostOffice'][0]['District'] ?? '';
             $quote['state'] = $decoded[0]['PostOffice'][0]['State'] ?? '';
-        } else {
+        } elseif (($decoded[0]['Status'] ?? null) === 'Error') {
             $quote['serviceable'] = false;
             $quote['message'] = 'Pincode not serviceable';
         }
