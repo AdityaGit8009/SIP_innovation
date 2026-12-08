@@ -29,10 +29,18 @@ SIP Innovation is a PHP storefront for products and engineering projects. Custom
 
 ## Run the tests
 
-A fresh checkout can run the pricing, routing, invoice rendering, URL, and browser CSRF checks with Bash, PHP CLI, and Node.js.
+A fresh checkout can run pricing, routing, invoice rendering, URL and browser CSRF checks with PHP CLI and Node.js. Run the Bash wrapper from the repository root.
 
 ```sh
 bash tests/standalone.sh
+```
+
+In PowerShell, run the same checks directly from the repository root.
+
+```powershell
+php tests/regressions.php
+node tests/urls.js
+node tests/security.js
 ```
 
 The [full suite](tests/run.sh) also exercises authentication, stock handling, HTTP guards, and database invariants, then checks PHP and JavaScript syntax. It requires the runtime bootstrap, PHP CGI, Python 3, MariaDB command-line tools, and a schema-only export at `database/spiinnovation_current.sql`.
